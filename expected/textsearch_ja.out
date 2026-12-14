@@ -63,19 +63,19 @@ SELECT * FROM ts_debug('japanese', '日本語とEnglishがmixedな文も解析OK
 SELECT s
   FROM regexp_split_to_table(to_tsvector('japanese',
 		'語尾は基本形に戻されます。')::text, ' ') AS t(s)
- ORDER BY s;
+ ORDER BY s COLLATE "C";
      s      
 ------------
  'れる':4
  '基本形':2
- '語尾':1
  '戻す':3
+ '語尾':1
 (4 rows)
 
 SELECT s
   FROM regexp_split_to_table(to_tsvector('japanese',
 		'ユーザとユーザーは正規化されます。ミラーとミラは別扱い。')::text, ' ') AS t(s)
- ORDER BY s;
+ ORDER BY s COLLATE "C";
       s       
 --------------
  'する':5
@@ -83,9 +83,9 @@ SELECT s
  'ミラ':8
  'ミラー':7
  'ユーザ':1,2
- '扱い':10
- '化':4
- '正規':3
  '別':9
+ '化':4
+ '扱い':10
+ '正規':3
 (9 rows)
 
