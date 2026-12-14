@@ -18,7 +18,9 @@ NTT および oknj 氏とは関係がなく、無保証です。
 
 2026-12 時点で、Docker の `postgres:17` / `18` / `19`(Debian trixie、arm64)で
 ビルドと基本動作(`CREATE EXTENSION`、分かち書き、GIN インデックス検索)を確認している。
-同梱の回帰テストは、psql の表示形式と照合順序の違いのため、現状そのままでは一部が通らない。
+同梱の回帰テストも同じ環境で通る。手元では、リポジトリのルートで次のコマンドを実行する。
+
+    docker run --rm -v "$PWD:/src:ro" postgres:17 bash /src/ci/test.sh
 
 ## ビルド
 

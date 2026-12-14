@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PostgreSQL ${{ matrix.pg }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: [17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+      - name: ビルドと回帰テスト
+        run: docker run --rm -v "$PWD:/src:ro" "postgres:${{ matrix.pg }}" bash /src/ci/test.sh
