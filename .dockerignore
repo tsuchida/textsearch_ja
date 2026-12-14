@@ -1,0 +1,13 @@
+# ホスト側のビルド生成物や Git の管理情報をイメージのビルドに持ち込まない。
+.git
+.github
+*.o
+*.so
+*.a
+*.bc
+*.pc
+regression.diffs
+regression.out
+results/
+tmp_check/
+log/

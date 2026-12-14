@@ -1,5 +1,7 @@
 # textsearch_ja
 
+[![CI](https://github.com/tsuchida/textsearch_ja/actions/workflows/ci.yml/badge.svg)](https://github.com/tsuchida/textsearch_ja/actions/workflows/ci.yml)
+
 MeCab による形態素解析を使った、PostgreSQL 用の日本語全文検索拡張です。
 
 このリポジトリは個人がメンテナンスしている非公式フォークです。
@@ -16,9 +18,12 @@ NTT および oknj 氏とは関係がなく、無保証です。
 
 ## 動作確認
 
-2026-12 時点で、Docker の `postgres:17` / `18` / `19`(Debian trixie、arm64)で
-ビルドと基本動作(`CREATE EXTENSION`、分かち書き、GIN インデックス検索)を確認している。
-同梱の回帰テストも同じ環境で通る。手元では、リポジトリのルートで次のコマンドを実行する。
+Docker の `postgres:17` / `18` / `19` イメージ(Debian trixie)でのビルドと回帰テストを、
+GitHub Actions(x86_64)で実行している。
+2026-12 時点で、arm64 でも同じイメージでビルド、回帰テスト、基本動作
+(`CREATE EXTENSION`、分かち書き、GIN インデックス検索)を確認した。
+
+手元で回帰テストを実行するには、リポジトリのルートで次のコマンドを使う。
 
     docker run --rm -v "$PWD:/src:ro" postgres:17 bash /src/ci/test.sh
 
@@ -35,6 +40,15 @@ NTT および oknj 氏とは関係がなく、無保証です。
 拡張バージョン `9.6` で作成済みのデータベースは、次の文で `42` に更新できる(中身の変更はない)。
 
     ALTER EXTENSION textsearch_ja UPDATE;
+
+## Docker で使う
+
+公式の postgres イメージに組み込む例が `examples/Dockerfile` にある。リポジトリのルートで実行する。
+
+    docker build -f examples/Dockerfile -t postgres-textsearch-ja .
+
+PostgreSQL のメジャーバージョンは `--build-arg PG_MAJOR=18` のように指定できる(既定は 17)。
+拡張はイメージに入るだけなので、使うデータベースごとに `CREATE EXTENSION textsearch_ja;` を実行する。
 
 ## 使い方
 
