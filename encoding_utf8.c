@@ -465,6 +465,69 @@ const IgnorableWord	IGNORE_UTF8[] =
 };
 
 /*
+ * 無視する単語の種類 (UniDic)
+ */
+
+static const char SYMBOL[] = { 0350, 0243, 0234, 0345, 0212, 0251, 0350, 0250, 0230, 0345, 0217, 0267, ',' };
+static const char BLANK[] = { 0347, 0251, 0272, 0347, 0231, 0275, ',' };
+static const char PRONOUN[] = { 0344, 0273, 0243, 0345, 0220, 0215, 0350, 0251, 0236, ',' };
+static const char AUXNOUN[] = { 0345, 0220, 0215, 0350, 0251, 0236, ',', 0345, 0212, 0251, 0345, 0213, 0225, 0350, 0251, 0236, 0350, 0252, 0236, 0345, 0271, 0271, ',' };
+static const char AUXADJ[] = { 0345, 0275, 0242, 0347, 0212, 0266, 0350, 0251, 0236, ',', 0345, 0212, 0251, 0345, 0213, 0225, 0350, 0251, 0236, 0350, 0252, 0236, 0345, 0271, 0271, ',' };
+
+const IgnorableWord	IGNORE_UNIDIC_UTF8[] =
+{
+	{ lengthof(JOSHI), JOSHI },		/* 助詞 */
+	{ lengthof(JODOU), JODOU },		/* 助動詞 */
+	{ lengthof(KIGOU), KIGOU },		/* 記号 */
+	{ lengthof(SYMBOL), SYMBOL },	/* 補助記号 */
+	{ lengthof(BLANK), BLANK },		/* 空白 */
+	{ lengthof(PRONOUN), PRONOUN },	/* 代名詞 */
+	{ lengthof(AUXNOUN), AUXNOUN },	/* 名詞,助動詞語幹 */
+	{ lengthof(AUXADJ), AUXADJ },	/* 形状詞,助動詞語幹 */
+	{ lengthof(KANDO), KANDO },		/* 感動詞 (フィラーを含む) */
+	{ 0 }
+};
+
+/*
+ * UniDic の普通名詞のうち、無視する形式名詞.
+ *  IPA辞書では「名詞,非自立」だが、UniDic では品詞から区別できない.
+ *  漢字で書かれたものは実質的な意味を持つことがあるため、ひらがなだけを対象とする.
+ */
+
+static const char FUTSU[] = { 0345, 0220, 0215, 0350, 0251, 0236, ',', 0346, 0231, 0256, 0351, 0200, 0232, 0345, 0220, 0215, 0350, 0251, 0236, ',' };
+static const char KOTO[] = { 0343, 0201, 0223, 0343, 0201, 0250 };
+static const char MONO[] = { 0343, 0202, 0202, 0343, 0201, 0256 };
+static const char MON[] = { 0343, 0202, 0202, 0343, 0202, 0223 };
+static const char TOKI[] = { 0343, 0201, 0250, 0343, 0201, 0215 };
+static const char TAME[] = { 0343, 0201, 0237, 0343, 0202, 0201 };
+static const char TOKORO[] = { 0343, 0201, 0250, 0343, 0201, 0223, 0343, 0202, 0215 };
+static const char WAKE[] = { 0343, 0202, 0217, 0343, 0201, 0221 };
+static const char HAZU[] = { 0343, 0201, 0257, 0343, 0201, 0232 };
+static const char TSUMORI[] = { 0343, 0201, 0244, 0343, 0202, 0202, 0343, 0202, 0212 };
+static const char MAMA[] = { 0343, 0201, 0276, 0343, 0201, 0276 };
+static const char HOU[] = { 0343, 0201, 0273, 0343, 0201, 0206 };
+static const char UCHI[] = { 0343, 0201, 0206, 0343, 0201, 0241 };
+
+const IgnorableWord	COMMON_NOUN_UTF8 = { lengthof(FUTSU), FUTSU };	/* 名詞,普通名詞 */
+
+const IgnorableWord	FORMAL_NOUN_UTF8[] =
+{
+	{ lengthof(KOTO), KOTO },		/* こと */
+	{ lengthof(MONO), MONO },		/* もの */
+	{ lengthof(MON), MON },		/* もん */
+	{ lengthof(TOKI), TOKI },		/* とき */
+	{ lengthof(TAME), TAME },		/* ため */
+	{ lengthof(TOKORO), TOKORO },	/* ところ */
+	{ lengthof(WAKE), WAKE },		/* わけ */
+	{ lengthof(HAZU), HAZU },		/* はず */
+	{ lengthof(TSUMORI), TSUMORI },	/* つもり */
+	{ lengthof(MAMA), MAMA },		/* まま */
+	{ lengthof(HOU), HOU },		/* ほう */
+	{ lengthof(UCHI), UCHI },		/* うち */
+	{ 0 }
+};
+
+/*
  * カタカナ -> ひらがな
  */
 void

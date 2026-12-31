@@ -25,6 +25,9 @@ extern void katakana_eucjp(StringInfo dst, const char *src, size_t srclen);
 
 extern const IgnorableWord	IGNORE_UTF8[];
 extern const IgnorableWord	IGNORE_EUCJP[];
+extern const IgnorableWord	IGNORE_UNIDIC_UTF8[];
+extern const IgnorableWord	COMMON_NOUN_UTF8;
+extern const IgnorableWord	FORMAL_NOUN_UTF8[];
 
 #define StringInfoTail(str, at) \
 	((unsigned char *) ((str)->data + (str)->len - (at)))
