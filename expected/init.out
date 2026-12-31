@@ -6,7 +6,7 @@ SELECT extname, extversion, extnamespace::regnamespace AS schema
  WHERE extname = 'textsearch_ja';
     extname    | extversion | schema 
 ---------------+------------+--------
- textsearch_ja | 42         | public
+ textsearch_ja | 43         | public
 (1 row)
 
 \dx+ textsearch_ja
@@ -16,6 +16,7 @@ SELECT extname, extversion, extnamespace::regnamespace AS schema
  function furigana(text)
  function hiragana(text)
  function ja_analyze(text)
+ function ja_dictionary_info()
  function ja_normalize(text)
  function ja_wakachi(text)
  function katakana(text)
@@ -28,6 +29,6 @@ SELECT extname, extversion, extnamespace::regnamespace AS schema
  text search dictionary japanese_stem
  text search parser japanese
  text search template mecab
-(15 rows)
+(16 rows)
 
 RESET client_min_messages;

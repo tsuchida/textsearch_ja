@@ -1,10 +1,10 @@
 MODULE_big = textsearch_ja
 OBJS = textsearch_ja.o encoding_eucjp.o encoding_utf8.o pgut/pgut-be.o
 SHLIB_LINK = -lmecab
-REGRESS = init convert textsearch_ja
+REGRESS = init convert textsearch_ja dictionary
 
 EXTENSION = textsearch_ja
-DATA = textsearch_ja--42.sql textsearch_ja--9.6--42.sql textsearch_ja--9.5--9.6.sql textsearch_ja--9.4--9.5.sql
+DATA = textsearch_ja--43.sql textsearch_ja--42--43.sql textsearch_ja--9.6--42.sql textsearch_ja--9.5--9.6.sql textsearch_ja--9.4--9.5.sql
 
 ifndef USE_PGXS
 top_builddir = ../..
