@@ -1,0 +1,55 @@
+# 公式の postgres イメージに textsearch_ja と UniDic を組み込む例。
+# IPA辞書を使う場合は examples/Dockerfile を参照。
+#
+# リポジトリのルートをビルドコンテキストにして実行する:
+#
+#   docker build -f examples/Dockerfile.unidic -t postgres-textsearch-ja:unidic .
+#
+# ビルド中に UniDic のパッケージ(約 1GB)をダウンロードする。
+# 最終イメージに入る辞書は約 700MB。
+#
+# 拡張はデータベースごとに有効化する:
+#
+#   CREATE EXTENSION textsearch_ja;
+
+ARG PG_MAJOR=17
+
+# ---- ビルド用ステージ ----
+FROM postgres:${PG_MAJOR} AS build
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        build-essential libmecab-dev "postgresql-server-dev-${PG_MAJOR}" \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY . /src
+WORKDIR /src
+RUN make && make install DESTDIR=/out
+
+# ---- 辞書用ステージ ----
+# unidic-mecab は辞書のソースも含めて約 5GB あるため、インストールせずに
+# 解析に使うファイルだけを取り出す。
+FROM postgres:${PG_MAJOR} AS dict
+
+WORKDIR /tmp
+RUN apt-get update \
+ && apt-get download unidic-mecab \
+ && mkdir -p src /out/usr/local/lib/mecab/dic/unidic /out/etc \
+ && dpkg-deb --fsys-tarfile unidic-mecab_*.deb | tar -x -C src \
+        ./var/lib/mecab/dic/unidic ./usr/share/mecab/dic/unidic/dicrc \
+ && cp src/usr/share/mecab/dic/unidic/dicrc /out/usr/local/lib/mecab/dic/unidic/ \
+ && cd src/var/lib/mecab/dic/unidic \
+ && mv sys.dic unk.dic char.bin matrix.bin /out/usr/local/lib/mecab/dic/unidic/ \
+ && echo "dicdir = /usr/local/lib/mecab/dic/unidic" > /out/etc/mecabrc \
+ && rm -rf /tmp/* /var/lib/apt/lists/*
+
+# ---- 最終イメージ ----
+FROM postgres:${PG_MAJOR}
+
+# mecab コマンドは不要なので、ライブラリだけを入れる。
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libmecab2 \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY --from=dict /out/ /
+COPY --from=build /out/ /
