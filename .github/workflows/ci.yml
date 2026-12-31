@@ -11,13 +11,18 @@ permissions:
 
 jobs:
   test:
-    name: PostgreSQL ${{ matrix.pg }}
+    name: PostgreSQL ${{ matrix.pg }} (${{ matrix.dict }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         pg: [17, 18, 19]
+        dict: [ipadic]
+        include:
+          # 辞書による違いは PostgreSQL のバージョンに依存しないので、1つだけで確かめる。
+          - pg: 19
+            dict: unidic
     steps:
       - uses: actions/checkout@v7
       - name: ビルドと回帰テスト
-        run: docker run --rm -v "$PWD:/src:ro" "postgres:${{ matrix.pg }}" bash /src/ci/test.sh
+        run: docker run --rm -e "DICT=${{ matrix.dict }}" -v "$PWD:/src:ro" "postgres:${{ matrix.pg }}" bash /src/ci/test.sh
