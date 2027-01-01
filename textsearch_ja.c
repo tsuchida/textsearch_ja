@@ -202,17 +202,27 @@ detect_format(mecab_t *mecab)
 	while (node->stat == MECAB_BOS_NODE && node->next != NULL)
 		node = node->next;
 
-	for (i = 0; i < nformats; i++)
+	/*
+	 * ユーザー辞書に「の」があると、最良解がそちらになることがあるため、
+	 * 同じ位置から始まるほかの候補も調べる. MeCab はユーザー辞書の候補を
+	 * システム辞書の候補より前に並べるので、最良解から後ろをたどればよい.
+	 */
+	for (; node != NULL; node = node->bnext)
 	{
-		if (field_equals(node, formats[i]->basic, no) &&
-			field_equals(node, formats[i]->ruby, no_kana) &&
-			field_equals(node, formats[i]->pronounce, no_kana))
-			return formats[i];
+		for (i = 0; i < nformats; i++)
+		{
+			if (field_equals(node, formats[i]->basic, no) &&
+				field_equals(node, formats[i]->ruby, no_kana) &&
+				field_equals(node, formats[i]->pronounce, no_kana))
+				return formats[i];
+		}
 	}
 
 	ereport(ERROR,
 		(errcode(ERRCODE_EXTERNAL_ROUTINE_EXCEPTION),
-		errmsg("mecab: unsupported dictionary format: \"%s\"",
+		errmsg("mecab: unsupported dictionary format"),
+		/* サーバ上のパスは、一般ユーザーには見せない. */
+		errdetail_log("Dictionary file is \"%s\".",
 			mecab_dictionary_info(mecab)->filename),
 		errhint("IPADIC-compatible dictionaries and UniDic are supported.")));
 	return NULL;	/* keep compiler quiet */

@@ -1,6 +1,9 @@
 -- complain if script is sourced in psql, rather than via ALTER EXTENSION
 \echo Use "ALTER EXTENSION textsearch_ja UPDATE TO '43'" to load this file. \quit
 
+-- Same as the other functions, regardless of the schema of the extension.
+SET search_path = public;
+
 CREATE FUNCTION ja_dictionary_info(
         OUT type text,
         OUT format text,
