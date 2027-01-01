@@ -466,8 +466,11 @@ const IgnorableWord	IGNORE_UTF8[] =
 
 /*
  * 無視する単語の種類 (UniDic)
+ *  「記号,文字」は無視しない. 「A4」の「A」や「アルファ版」の「アルファ」が該当し、
+ *  無視すると「B4」や「ベータ版」と区別できなくなる.
  */
 
+static const char KIGOU_IPPAN[] = { 0350, 0250, 0230, 0345, 0217, 0267, ',', 0344, 0270, 0200, 0350, 0210, 0254, ',' };
 static const char SYMBOL[] = { 0350, 0243, 0234, 0345, 0212, 0251, 0350, 0250, 0230, 0345, 0217, 0267, ',' };
 static const char BLANK[] = { 0347, 0251, 0272, 0347, 0231, 0275, ',' };
 static const char PRONOUN[] = { 0344, 0273, 0243, 0345, 0220, 0215, 0350, 0251, 0236, ',' };
@@ -478,7 +481,7 @@ const IgnorableWord	IGNORE_UNIDIC_UTF8[] =
 {
 	{ lengthof(JOSHI), JOSHI },		/* 助詞 */
 	{ lengthof(JODOU), JODOU },		/* 助動詞 */
-	{ lengthof(KIGOU), KIGOU },		/* 記号 */
+	{ lengthof(KIGOU_IPPAN), KIGOU_IPPAN },	/* 記号,一般 */
 	{ lengthof(SYMBOL), SYMBOL },	/* 補助記号 */
 	{ lengthof(BLANK), BLANK },		/* 空白 */
 	{ lengthof(PRONOUN), PRONOUN },	/* 代名詞 */

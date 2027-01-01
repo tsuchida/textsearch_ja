@@ -22,6 +22,10 @@ SELECT s
 -- 漢字で書かれた名詞は無視しない。
 SELECT to_tsvector('japanese', '物と事') @@ to_tsquery('japanese', '物') AS mono;
 
+-- 英字1文字やギリシャ文字の読みは無視しない。
+SELECT q, to_tsvector('japanese', '用紙はB4です。ベータ版を公開') @@ to_tsquery('japanese', q) AS found
+  FROM unnest(ARRAY['A4', 'B4', 'アルファ版', 'ベータ版']) AS q;
+
 -- UniDic の「駅」は、引用符で囲まれたカンマを含む列を持つ。
 SELECT furigana('駅で本を読む。');
 SELECT * FROM ja_analyze('駅で本を読んだ。');
